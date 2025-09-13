@@ -1,0 +1,97 @@
+analyze_job_description_task:
+  description: >
+    Analyze the following job description and extract key information:
+    
+    Job Description: {{job_description}}
+    
+    Extract and organize:
+    - Required hard skills (technical skills, software, certifications)
+    - Soft skills (communication, leadership, teamwork)
+    - Minimum qualifications (education, years of experience)
+    - Key responsibilities and duties
+    - Nice-to-have qualifications
+    
+  expected_output: >
+    A structured analysis of job requirements including:
+    - Hard Skills Required: [list]
+    - Soft Skills Required: [list] 
+    - Minimum Qualifications: [list]
+    - Key Responsibilities: [list]
+    - Preferred Qualifications: [list]
+  agent: job_description_analyzer
+
+screen_resumes_task:
+  description: >
+    Review and analyze the following candidate resumes against the job requirements:
+    
+    Resume Data: {{resumes}}
+    Job Requirements: Use the output from the job description analysis
+    
+    For each resume, extract:
+    - Candidate name and contact information
+    - Relevant work experience
+    - Technical skills that match job requirements
+    - Education and certifications
+    - Soft skills demonstrated through experience
+    - Years of relevant experience
+    
+  expected_output: >
+    A detailed summary for each candidate including:
+    - Candidate Profile (name, contact, summary)
+    - Relevant Experience: [years and roles]
+    - Technical Skills Match: [skills found vs required]
+    - Education/Certifications: [relevant qualifications]
+    - Experience Gaps: [missing requirements]
+  agent: resume_screener
+
+rank_candidates_task:
+  description: >
+    Compare each candidate against the job requirements and assign fit scores.
+    
+    Use the job analysis and candidate profiles from previous tasks.
+    
+    Scoring criteria (100 points total):
+    - Technical Skills Match (40 points)
+    - Experience Level Match (25 points)
+    - Education/Certifications (15 points)
+    - Soft Skills Evidence (10 points)
+    - Additional Qualifications (10 points)
+    
+  expected_output: >
+    A ranked list with:
+    - Candidate Name | Overall Score | Ranking
+    - Detailed score breakdown for each candidate
+    - Strengths and weaknesses analysis
+    - Fit assessment (Excellent/Good/Fair/Poor)
+  agent: candidate_ranker
+
+generate_recruitment_report_task:
+  description: >
+    Create a comprehensive recruitment report using all previous analysis.
+    
+    Include:
+    - Job requirements summary
+    - Candidate analysis and rankings
+    - Hiring recommendations
+    - Next steps
+    
+  expected_output: >
+    A professional recruitment report in markdown format with:
+    
+    # Recruitment Report: [Job Title]
+    
+    ## Job Requirements Summary
+    [Key requirements from job analysis]
+    
+    ## Candidate Rankings
+    [Table with rankings, scores, and summaries]
+    
+    ## Top Candidate Analysis
+    [Detailed analysis of top 2-3 candidates]
+    
+    ## Hiring Recommendations
+    [Specific recommendations for next steps]
+    
+    ## Interview Questions Suggestions
+    [Suggested questions based on gaps identified]
+  agent: recruitment_reporter
